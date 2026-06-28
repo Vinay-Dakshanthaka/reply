@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#07080d">
+<title>Re-Introduction Protocol | Vinay</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#07080d;--glass:rgba(255,255,255,.07);--border:rgba(255,255,255,.13);
+  --muted:#a9b6c6;--cyan:#67d2ff;--purple:#8c70ff;--mint:#00eac3;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  min-width:320px;overflow-x:hidden;background:var(--bg);color:#fff;
+  font-family:Inter,system-ui,sans-serif;line-height:1.5;
+}
+body::before{
+  content:"";position:fixed;inset:-20%;z-index:-2;
+  background:radial-gradient(circle at 15% 15%,rgba(0,234,195,.16),transparent 30%),
+  radial-gradient(circle at 85% 25%,rgba(140,112,255,.17),transparent 32%),
+  radial-gradient(circle at 45% 85%,rgba(103,210,255,.12),transparent 35%);
+  filter:blur(65px);animation:ambient 16s ease-in-out infinite alternate;
+}
+body::after{
+  content:"";position:fixed;inset:0;z-index:-1;opacity:.24;
+  background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+  background-size:42px 42px;
+}
+@keyframes ambient{to{transform:translate(4%,3%) scale(1.15)}}
+@keyframes scan{from{top:-3%}to{top:103%}}
+@keyframes rotate{to{transform:rotate(360deg)}}
+@keyframes blink{0%,45%,55%,100%{transform:scaleY(1)}50%{transform:scaleY(.1)}}
+@keyframes steam{to{transform:translateY(-12px);opacity:0}}
+@keyframes hypnotize{to{transform:rotate(360deg)}}
+.glass{
+  background:var(--glass);border:1px solid var(--border);border-radius:24px;
+  box-shadow:0 24px 70px rgba(0,0,0,.32);backdrop-filter:blur(18px);
+}
+.section{width:min(1100px,calc(100% - 40px));margin-inline:auto;padding:105px 0}
+.center{text-align:center}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:9px;padding:9px 15px;border:1px solid var(--border);
+  border-radius:999px;background:var(--glass);color:#b8c6d6;font-size:11px;font-weight:700;
+  letter-spacing:2.4px;text-transform:uppercase;
+}
+.eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--mint);box-shadow:0 0 12px var(--mint)}
+.title{font-size:clamp(36px,7vw,72px);line-height:1.02;letter-spacing:-.045em;margin-bottom:18px}
+.desc{max-width:720px;margin:0 auto 52px;color:var(--muted);font-size:clamp(16px,2vw,19px);line-height:1.75}
+.gradient-text{
+  background:linear-gradient(100deg,#fff 10%,#8fdfff 45%,#a395ff 75%,#fff);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.card{padding:clamp(22px,4vw,34px)}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;min-height:52px;margin-top:34px;
+  padding:14px 27px;border-radius:999px;background:linear-gradient(100deg,var(--mint),var(--cyan),var(--purple));
+  box-shadow:0 12px 35px rgba(103,210,255,.2);color:#071017;text-decoration:none;font-weight:800;
+  transition:transform .2s,box-shadow .2s;
+}
+.btn:hover{transform:translateY(-2px);box-shadow:0 16px 42px rgba(103,210,255,.3)}
+.btn:focus-visible{outline:3px solid #fff;outline-offset:4px}
+
+#boot{
+  position:fixed;inset:0;z-index:99;display:grid;place-items:center;padding:24px;background:var(--bg);
+  text-align:center;transition:opacity .55s,visibility .55s;
+}
+#boot.done{opacity:0;visibility:hidden}
+.boot-inner{width:min(390px,100%)}
+.logo{
+  display:grid;place-items:center;width:86px;height:86px;margin:auto;border:1px solid var(--border);
+  border-radius:50%;background:var(--glass);font-size:34px;font-weight:900;box-shadow:0 0 50px rgba(103,210,255,.12);
+}
+#boot h2{margin:23px 0 9px;color:#9fb0c3;font-size:12px;letter-spacing:3px}
+#bootText{min-height:24px;color:#e2edf7;font-size:14px}
+.bar{height:5px;margin-top:25px;overflow:hidden;border-radius:999px;background:#1a1d24}
+.fill{width:0;height:100%;background:linear-gradient(90deg,var(--mint),var(--cyan),var(--purple))}
+.boot-skip{margin-top:18px;border:0;background:none;color:#728095;font:inherit;font-size:11px;cursor:pointer}
+
+.hero{
+  position:relative;display:grid;place-items:center;min-height:100vh;min-height:100svh;
+  padding-top:max(70px,env(safe-area-inset-top));padding-bottom:max(70px,env(safe-area-inset-bottom));text-align:center;
+}
+.hero-inner{width:100%}
+.scan{
+  position:absolute;left:0;width:100%;height:1px;pointer-events:none;
+  background:linear-gradient(90deg,transparent,var(--mint),transparent);box-shadow:0 0 18px var(--cyan);
+  animation:scan 5s linear infinite;
+}
+h1{
+  margin:20px 0 12px;font-size:clamp(64px,13vw,142px);line-height:.95;letter-spacing:-.075em;
+}
+.hero .sub{max-width:760px;margin:auto;color:#bac5d2;font-size:clamp(17px,2vw,23px);line-height:1.65}
+.hero .sub strong{color:#fff}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:42px;text-align:left}
+.stat{min-width:0;padding:18px;border:1px solid var(--border);border-radius:17px;background:rgba(255,255,255,.035)}
+.stat b{display:block;margin-bottom:7px;color:#8497ad;font-size:10px;letter-spacing:1.6px;text-transform:uppercase}
+.stat span{font-size:14px;font-weight:700}
+
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.panel-title{font-size:18px}
+.timeline{margin-top:28px}
+.line{display:flex;justify-content:space-between;gap:20px;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+.line:last-child{border-bottom:0}
+.line span{color:#98a8b9}
+.line b{text-align:right}
+.radar{position:relative;width:min(250px,75vw);aspect-ratio:1;margin:0 auto;border:1px solid var(--border);border-radius:50%}
+.radar::before,.radar::after{content:"";position:absolute;inset:18%;border:1px solid var(--border);border-radius:50%}
+.radar::after{inset:35%}
+.radar-cross{position:absolute;inset:50% 0 auto;height:1px;background:var(--border)}
+.radar-cross::after{content:"";position:absolute;top:calc(-50% + 1px);left:50%;width:1px;height:250px;max-height:75vw;background:var(--border);transform:translateY(-50%)}
+.sweep{position:absolute;left:50%;top:50%;width:50%;height:2px;background:linear-gradient(90deg,var(--mint),transparent);transform-origin:left;animation:rotate 4s linear infinite}
+.blip{position:absolute;top:29%;right:22%;width:8px;height:8px;border-radius:50%;background:var(--mint);box-shadow:0 0 14px var(--mint)}
+.console{min-height:165px;margin-top:22px;color:#bcebdd;font:14px/2 ui-monospace,SFMono-Regular,Consolas,monospace;text-align:left}
+
+.memory-card{max-width:820px;margin:auto;overflow:hidden}
+.memory-intro{color:var(--muted);font-size:clamp(16px,2vw,19px)}
+.memory-name{margin:9px 0 4px;font-size:clamp(48px,10vw,92px);font-weight:900;line-height:1;letter-spacing:-.06em}
+.memory-role{font-size:clamp(19px,3vw,26px);font-weight:700}
+.spiral-wrap{position:relative;display:grid;place-items:center;width:min(290px,72vw);aspect-ratio:1;margin:36px auto}
+.spiral{
+  width:100%;height:100%;border-radius:50%;
+  background:repeating-radial-gradient(circle at center,transparent 0 8px,rgba(255,255,255,.85) 9px 12px,transparent 13px 20px),
+  conic-gradient(from 0deg,var(--mint),var(--cyan),var(--purple),var(--mint));
+  box-shadow:0 0 55px rgba(103,210,255,.18);animation:hypnotize 7s linear infinite;
+  -webkit-mask:radial-gradient(circle,#000 0 68%,transparent 69%);
+  mask:radial-gradient(circle,#000 0 68%,transparent 69%);
+}
+.spiral-core{position:absolute;display:grid;place-items:center;width:78px;aspect-ratio:1;border:1px solid var(--border);border-radius:50%;background:#0b0d13;box-shadow:0 0 30px rgba(0,0,0,.8);font-size:28px;font-weight:900}
+.remember{font-size:clamp(22px,4vw,34px);font-weight:800}
+.repeat-note{max-width:620px;margin:18px auto 0;padding-top:18px;border-top:1px solid var(--border);color:var(--muted);line-height:1.7}
+.repeat-note strong{color:#fff}
+
+.waiting-card{display:grid;grid-template-columns:220px 1fr;align-items:center;gap:32px;max-width:820px;margin:auto;text-align:left}
+.waiting-visual{position:relative;display:grid;place-items:center;height:210px}
+.head{position:relative;width:145px;height:115px;border:2px solid var(--border);border-radius:54% 54% 46% 46%;background:linear-gradient(145deg,#222733,#10131b);box-shadow:inset 0 -15px 30px rgba(0,0,0,.35)}
+.hair{position:absolute;top:-4px;left:17px;width:105px;height:35px;border-top:14px solid #333a49;border-radius:50%;transform:rotate(-6deg)}
+.eye{position:absolute;top:50px;width:28px;height:9px;border-top:3px solid #fff;border-radius:50%;animation:blink 5s infinite}
+.eye.left{left:27px}.eye.right{right:27px}.mouth{position:absolute;left:53px;bottom:22px;width:40px;border-top:3px solid #8793a5}
+.cup{position:absolute;right:5px;bottom:12px;width:55px;height:42px;border-radius:5px 5px 18px 18px;background:linear-gradient(135deg,var(--cyan),var(--purple));transform:rotate(-5deg)}
+.cup::after{content:"";position:absolute;right:-17px;top:8px;width:20px;height:20px;border:5px solid var(--purple);border-left:0;border-radius:0 50% 50% 0}
+.steam{position:absolute;top:-25px;width:2px;height:17px;background:#dffcff;opacity:.5;animation:steam 1.7s infinite}
+.steam:nth-child(2){left:34px;animation-delay:.7s}.clock{font-size:12px;color:#8292a4;letter-spacing:1.5px}
+.waiting-copy h3{margin:6px 0 9px;font-size:clamp(22px,4vw,31px)}
+.waiting-copy p{color:var(--muted);line-height:1.7}
+
+.search-card{max-width:720px;margin:auto}
+.loading{height:10px;margin:24px 0;overflow:hidden;border-radius:999px;background:#20242b}
+.loading div{width:0;height:100%;background:linear-gradient(90deg,var(--mint),var(--cyan),var(--purple))}
+#result{display:none;margin-top:62px}
+#result.show{display:block;animation:reveal .7s ease both}
+@keyframes reveal{from{opacity:0;transform:translateY(12px)}}
+.big{font-size:clamp(88px,20vw,180px);font-weight:900;line-height:.85;letter-spacing:-.07em}
+.result-copy{margin-bottom:0}
+.quote{max-width:700px;margin:auto;font-size:clamp(17px,3vw,22px);line-height:1.6}
+footer{padding:65px 20px max(65px,env(safe-area-inset-bottom));color:#748295;text-align:center;font-size:11px;letter-spacing:1.5px}
+
+@media(max-width:800px){
+  .section{width:min(100% - 30px,650px);padding:78px 0}
+  .stats{grid-template-columns:1fr 1fr}
+  .two-col{grid-template-columns:1fr}
+  .waiting-card{grid-template-columns:1fr;text-align:center}
+  .waiting-visual{height:180px}
+}
+@media(max-width:480px){
+  .section{width:calc(100% - 24px);padding:66px 0}
+  .glass{border-radius:19px}.card{padding:20px}
+  h1{font-size:clamp(59px,21vw,92px);letter-spacing:-.065em}
+  .hero .sub br{display:none}
+  .stats{gap:9px;margin-top:32px}
+  .stat{padding:14px 12px}.stat span{font-size:12px}
+  .eyebrow{max-width:100%;padding:8px 12px;font-size:9px;letter-spacing:1.6px}
+  .line{align-items:flex-start;font-size:13px}
+  .console{min-height:160px;font-size:12px}
+  .spiral-wrap{margin:28px auto}
+  .waiting-card{gap:12px}
+  .btn{width:100%}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important}
+}
+</style>
+</head>
+<body>
+<div id="boot" role="status" aria-live="polite">
+  <div class="boot-inner">
+    <div class="logo">V</div>
+    <h2>SYSTEM INITIALIZATION</h2>
+    <p id="bootText">Waking the patience department...</p>
+    <div class="bar"><div class="fill" id="bootFill"></div></div>
+    <button class="boot-skip" id="bootSkip" type="button">skip the dramatic loading</button>
+  </div>
+</div>
+
+<main>
+  <section class="section hero">
+    <div class="scan"></div>
+    <div class="hero-inner">
+      <div class="eyebrow">Re-Introduction Protocol</div>
+      <h1 class="gradient-text">VINAY</h1>
+      <p class="sub">No response detected for <strong>10+ hours</strong>.<br>
+        Not alarming. Your reply is probably just choosing the perfect outfit.</p>
+      <div class="glass card stats">
+        <div class="stat"><b>My status</b><span>Still delightful</span></div>
+        <div class="stat"><b>Patience</b><span>Premium plan</span></div>
+        <div class="stat"><b>Your reply</b><span>On sabbatical</span></div>
+        <div class="stat"><b>Drama</b><span>Low, but designed</span></div>
+      </div>
+      <a class="btn" href="#analysis">Continue unnecessary investigation ↓</a>
+    </div>
+  </section>
+
+  <section class="section" id="analysis">
+    <h2 class="title center">System Analysis</h2>
+    <p class="desc center">Your memory cache may have taken a tiny vacation. Running a completely proportionate diagnostic on the entity known as <strong>Vinay</strong>.</p>
+    <div class="two-col">
+      <article class="glass card">
+        <h3 class="panel-title">Identity report</h3>
+        <div class="timeline">
+          <div class="line"><span>Name</span><b>Vinay</b></div>
+          <div class="line"><span>Last seen</span><b>Being patient</b></div>
+          <div class="line"><span>Double-text energy</span><b>Tastefully contained</b></div>
+          <div class="line"><span>Sense of humor</span><b>Dry &amp; operational</b></div>
+          <div class="line"><span>Worth replying to</span><b>Peer reviewed ✓</b></div>
+        </div>
+      </article>
+      <article class="glass card" id="radarPanel">
+        <div class="radar" aria-label="Decorative reply radar">
+          <div class="radar-cross"></div><div class="sweep"></div><div class="blip"></div>
+        </div>
+        <div class="console" id="console" aria-live="polite"></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section center" id="memoryRecovery">
+    <div class="eyebrow">Emergency memory refresh</div>
+    <h2 class="title" style="margin-top:22px">Just in case you forgot...</h2>
+    <div class="glass card memory-card">
+      <p class="memory-intro">My name is</p>
+      <div class="memory-name gradient-text">VINAY</div>
+      <p class="memory-role">A friend of yours. Yes, that Vinay.</p>
+      <div class="spiral-wrap" aria-hidden="true">
+        <div class="spiral"></div>
+        <div class="spiral-core">V</div>
+      </div>
+      <p class="remember">Look closely... and try to remember.</p>
+      <p class="repeat-note">This is not the first re-introduction incident.<br>
+        The system attempted to count them, then <strong>forgot the count too.</strong></p>
+    </div>
+  </section>
+
+  <section class="section center">
+    <div class="glass card waiting-card">
+      <div class="waiting-visual" aria-hidden="true">
+        <div class="head"><div class="hair"></div><div class="eye left"></div><div class="eye right"></div><div class="mouth"></div></div>
+        <div class="cup"><i class="steam"></i><i class="steam"></i></div>
+      </div>
+      <div class="waiting-copy">
+        <span class="clock">HOUR 10: STILL VERY NORMAL</span>
+        <h3>Me, definitely not waiting.</h3>
+        <p>Just sitting here with a coffee, a stable internet connection, and absolutely no awareness of the notification bar.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section center" id="reasonSearch">
+    <h2 class="title">Searching for a valid reason...</h2>
+    <p class="desc">Please stand by. The excuse database is large, mysterious, and mostly “I forgot.”</p>
+    <div class="glass card search-card">
+      <p id="status">Initializing highly scientific search...</p>
+      <div class="loading"><div id="load"></div></div>
+      <b id="pct">0%</b>
+    </div>
+    <div id="result">
+      <div class="big gradient-text">404</div>
+      <h2 style="margin:22px 0 12px">Convincing Reason Not Found</h2>
+      <p class="desc result-copy">No worries—your reply may simply be buffering emotionally.<br>
+        Recommendation: casually rediscover <strong>Vinay</strong> at your earliest comedic convenience.</p>
+    </div>
+  </section>
+
+  <section class="section center">
+    <div class="eyebrow">Mission unnecessarily accomplished</div>
+    <h2 class="title" style="margin-top:22px">Memory Refreshed</h2>
+    <p class="desc">Congratulations. You have successfully rediscovered <strong>Vinay</strong>.<br>
+      Estimated response probability increased by <strong>0.01%</strong>. Results may vary wildly.</p>
+    <div class="glass card quote">“No pressure. No complaint. Just a beautifully overengineered reminder that I exist.”</div>
+  </section>
+</main>
+
+<footer>SYSTEM STABLE • EGO INTACT • AWAITING CASUAL HUMAN INTERACTION</footer>
+
+<script>
+const boot = document.getElementById("boot");
+const bootFill = document.getElementById("bootFill");
+const bootText = document.getElementById("bootText");
+const bootMessages = [
+  "Waking the patience department...",
+  "Checking if notifications are endangered...",
+  "Polishing a completely casual reminder...",
+  "Vinay verified ✓"
+];
+let bootProgress = 0;
+let bootMessage = 0;
+const closeBoot = () => {
+  boot.classList.add("done");
+  window.setTimeout(() => boot.remove(), 600);
+};
+const bootTimer = window.setInterval(() => {
+  bootProgress += 2;
+  bootFill.style.width = bootProgress + "%";
+  if (bootProgress % 24 === 0 && bootMessage < bootMessages.length) {
+    bootText.textContent = bootMessages[bootMessage++];
+  }
+  if (bootProgress >= 100) {
+    window.clearInterval(bootTimer);
+    closeBoot();
+  }
+}, 45);
+document.getElementById("bootSkip").addEventListener("click", () => {
+  window.clearInterval(bootTimer);
+  closeBoot();
+});
+
+const consoleLines = [
+  "> Subject located: VINAY",
+  "> Reply dependency: false",
+  "> Patience module: suspiciously healthy",
+  "> Double-text restraint: heroic",
+  "> Vibe check: passed ✓"
+];
+let consoleStarted = false;
+const startConsole = () => {
+  if (consoleStarted) return;
+  consoleStarted = true;
+  const output = document.getElementById("console");
+  consoleLines.forEach((line, index) => {
+    window.setTimeout(() => {
+      const row = document.createElement("div");
+      row.textContent = line;
+      output.appendChild(row);
+    }, index * 620);
+  });
+};
+
+let searchStarted = false;
+const startSearch = () => {
+  if (searchStarted) return;
+  searchStarted = true;
+  const load = document.getElementById("load");
+  const pct = document.getElementById("pct");
+  const status = document.getElementById("status");
+  const states = [
+    "Checking the space-time continuum...",
+    "Asking the notification personally...",
+    "Respecting the reply's privacy...",
+    "Preparing a very chill conclusion..."
+  ];
+  let progress = 0;
+  const timer = window.setInterval(() => {
+    progress += 2;
+    load.style.width = progress + "%";
+    pct.textContent = progress + "%";
+    const stateIndex = Math.min(Math.floor(progress / 25), states.length - 1);
+    status.textContent = states[stateIndex];
+    if (progress >= 100) {
+      window.clearInterval(timer);
+      status.textContent = "Search complete. Everyone remained emotionally safe.";
+      document.getElementById("result").classList.add("show");
+    }
+  }, 55);
+};
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry) => {
+    if (!entry.isIntersecting) return;
+    if (entry.target.id === "radarPanel") startConsole();
+    if (entry.target.id === "reasonSearch") startSearch();
+    observer.unobserve(entry.target);
+  });
+}, {threshold:.25});
+observer.observe(document.getElementById("radarPanel"));
+observer.observe(document.getElementById("reasonSearch"));
+</script>
+</body>
+</html>
